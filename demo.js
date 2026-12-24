@@ -10,7 +10,8 @@
   const get = id => document.getElementById('demo-' + id)
   const grid = get('grid'), detail = get('detail'), play = get('play')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  const url = (dataset, sample) => 'assets/demo/' + dataset.slug + '-' + sample + '.webp?v=2'
+  const sampleId = (dataset, sample) => dataset.slug + '-' + sample
+  const url = (dataset, sample) => 'assets/demo/' + sampleId(dataset, sample) + '.webp?v=2'
   let current = 0, playing = !motion.matches, visible = false, timer
 
   function schedule() {
@@ -26,8 +27,13 @@
     get('position').textContent = (current + 1) + ' / ' + count
     datasets.forEach((dataset, i) => {
       const panel = grid.children[i]
-      panel.setAttribute('aria-label', 'Enlarge ' + dataset.name + ' example ' + (current + 1) + '. ' + labels.join(', '))
-      panel.querySelector('img').src = url(dataset, current)
+      panel.setAttribute('aria-label', 'Enlarge ' + dataset.name + ' example ' + (current + 1) + '. ' + labels.join(', ') + '. Green outlines show ground truth on Ours.')
+      const img = panel.querySelector('img')
+      const outline = panel.querySelector('use')
+      const id = sampleId(dataset, current)
+      // Keep the previous outline in place until its replacement image is loaded.
+      img.onload = () => outline.setAttribute('href', 'assets/demo/gt.svg#' + id)
+      img.src = url(dataset, current)
     })
     schedule()
   }
@@ -43,16 +49,15 @@
   get('columns').append(header, header.cloneNode(true))
   detail.querySelector('.demo-images').prepend(header.cloneNode(true))
 
+  const strip = detail.querySelector('.demo-strip')
   for (const {name} of datasets) {
     // A single composite keeps the four views aligned even at fractional CSS widths.
     const panel = document.createElement('button')
     panel.className = 'demo-panel'
-    const image = new Image(2048, 512)
-    image.alt = ''
-    panel.append(image)
+    panel.append(strip.cloneNode(true))
     panel.onclick = () => {
       get('detail-title').textContent = name
-      detail.querySelector('img').src = image.src
+      detail.querySelector('.demo-strip').replaceWith(panel.firstElementChild.cloneNode(true))
       detail.showModal()
       detail.querySelector('.demo-scroll').scrollLeft = 0
       schedule()
