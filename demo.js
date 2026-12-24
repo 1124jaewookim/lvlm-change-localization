@@ -18,7 +18,7 @@
     play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow')
     play.querySelector('path').setAttribute('d', playing ? 'M7 5v14M17 5v14' : 'M7 5v14l11-7z')
     if (playing && visible && !document.hidden && !detail.open)
-      timer = setTimeout(() => show(current + 1), 2000)
+      timer = setTimeout(() => show(current + 1), 3000)
   }
 
   function show(index) {
@@ -32,19 +32,29 @@
     schedule()
   }
 
+  // One header per four-column group, shared by all rows underneath.
+  const header = document.createElement('div')
+  header.className = 'demo-labels'
+  for (const label of labels) {
+    const column = document.createElement('span')
+    column.textContent = label
+    header.append(column)
+  }
+  get('columns').append(header, header.cloneNode(true))
+  detail.querySelector('.demo-images').prepend(header.cloneNode(true))
+
   for (const {name} of datasets) {
     // A single composite keeps the four views aligned even at fractional CSS widths.
     const panel = document.createElement('button')
     panel.className = 'demo-panel'
-    panel.innerHTML = '<span class="demo-head">' + name + '</span>' +
-      '<span class="demo-images"><img alt="" width="2048" height="512">' +
-      labels.map(label => '<span>' + label + '</span>').join('') + '</span>'
+    const image = new Image(2048, 512)
+    image.alt = ''
+    panel.append(image)
     panel.onclick = () => {
       get('detail-title').textContent = name
-      const tiles = panel.querySelector('.demo-images').cloneNode(true)
-      detail.querySelector('.demo-images').replaceWith(tiles)
-      detail.querySelector(".demo-scroll").scrollLeft = 0
+      detail.querySelector('img').src = image.src
       detail.showModal()
+      detail.querySelector('.demo-scroll').scrollLeft = 0
       schedule()
     }
     grid.append(panel)
