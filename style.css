@@ -426,9 +426,10 @@ h1 em{font-size:1.14em}
 
 /* Related papers */
 .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
-.works-grid a{display:block;padding:clamp(10px,1.4vw,16px);border:1px solid #e5e6ea;border-radius:15px;box-shadow:0 6px 24px #28263d0b}
+.works-grid a{display:flex;flex-direction:column;padding:clamp(10px,1.4vw,16px);border:1px solid #e5e6ea;border-radius:15px;box-shadow:0 6px 24px #28263d0b}
 .works-grid img{width:100%;height:auto;aspect-ratio:1.85;object-fit:contain;display:block}
 .works-grid h3{max-width:21em;margin:16px auto 4px;font:600 clamp(17px,1.8vw,22px)/1.25 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.work-venue{margin-top:auto;padding:4px 0 2px;color:var(--accent);font-size:clamp(13px,1.1vw,15px);font-weight:600;letter-spacing:.04em}
 .works-grid svg{width:.68em;height:.68em;stroke:var(--accent);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:.04em}
 .works-grid a:is(:hover,:focus-visible){color:var(--accent);border-color:#bfb4d7;box-shadow:0 6px 24px #452a7814}
 @media(prefers-reduced-motion:no-preference){
