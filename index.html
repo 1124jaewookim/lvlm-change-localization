@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="assets/experiment.js"></script>
 <script defer src="app.js?v=2"></script>
 
@@ -47,14 +47,19 @@
     </button>
   </div>
   <div class="summary">
-    <h2><span>TL;DR</span> Can you get your LVLM to localize changes?</h2>
-    <p>In this work, we turn signals from just <strong>three attention heads</strong> into change masks without training the model or using mask annotations.</p>
+    <h2><span>TL;DR</span> Can You Get Your LVLM to Localize Changes?</h2>
+    <p>In this work, we turn signals from just <strong>3 attention heads</strong> into change masks without training the model or using mask annotations.</p>
   </div>
   <figure id="method">
     <a href="assets/your_lvlm.png" target="_blank" rel="noopener" aria-label="Open the full-resolution pipeline figure in a new tab">
       <img src="assets/your_lvlm.png" width="1380" height="680" fetchpriority="high" alt="Method overview. The frozen LVLM compares two images in both orders. Three heads produce a combined attention map. Visual feature diffusion and SAM refine the mask around the car that disappeared.">
     </a>
   </figure>
+  <section id="motivation" aria-labelledby="motivation-title">
+    <h2 id="motivation-title">Motivation</h2>
+    <p><strong>Visual change understanding necessitates both <i>seeing</i> and <i>saying</i>.</strong> However, existing approaches typically realize only one of these capabilities: LVLMs excel at saying changes but struggle to precisely see them, whereas localization-only methods can accurately see changes but lack the semantic capacity to say what those changes represent.</p>
+    <p>When an LVLM says “a car has disappeared,” does it already know where the car was? We find that a few attention heads (≤0.7% of all heads) point to the changed region even when we reverse the image order. We use their signals to guide SAM without additional training.</p>
+  </section>
 </div>
 <div id="explore"><div id="sticky" class="wrap">
 <div class="hero">
