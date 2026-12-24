@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="assets/experiment.js"></script>
 <script defer src="app.js?v=2"></script>
 
@@ -55,10 +55,9 @@
       <img src="assets/your_lvlm.png" width="1380" height="680" fetchpriority="high" alt="Method overview. The frozen LVLM compares two images in both orders. Three heads produce a combined attention map. Visual feature diffusion and SAM refine the mask around the car that disappeared.">
     </a>
   </figure>
-  <section id="motivation" aria-labelledby="motivation-title">
-    <h2 id="motivation-title">Motivation</h2>
-    <p><strong>Visual change understanding necessitates both <i>seeing</i> and <i>saying</i>.</strong> However, existing approaches typically realize only one of these capabilities: LVLMs excel at saying changes but struggle to precisely see them, whereas localization-only methods can accurately see changes but lack the semantic capacity to say what those changes represent.</p>
-    <p>When an LVLM says “a car has disappeared,” does it already know where the car was? We find that a few attention heads (≤0.7% of all heads) point to the changed region even when we reverse the image order. We use their signals to guide SAM without additional training.</p>
+  <section id="abstract" aria-labelledby="abstract-title">
+    <h2 id="abstract-title">Abstract</h2>
+    <p>Large vision-language models (LVLMs) can describe what changed between two images but often struggle to pinpoint where. We find that frozen LVLMs already encode this spatial information in a small subset of attention heads <strong>(≤0.7% of all heads)</strong>. Without pixel-level supervision, we identify heads that respond more strongly to changed pairs than to identical pairs and point to the same region when we reverse the image order. We diffuse their attention using similarities between visual features, then use SAM to refine the change masks. Across diverse benchmarks, our training-free approach outperforms LVLM baselines and matches dedicated change localization methods.</p>
   </section>
 </div>
 <div id="explore"><div id="sticky" class="wrap">
