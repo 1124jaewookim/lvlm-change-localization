@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Large Vision-Language Model Already Knows How to Localize Changes</title>
-<meta name="description" content="Explore how three attention heads in a frozen vision-language model locate visual changes without mask supervision. Interactive results across 12 models.">
+<meta name="description" content="Explore how three attention heads in a frozen vision-language model locate visual changes without mask supervision. Try three models across four datasets in the interactive Playground.">
 <meta name="citation_title" content="Your Large Vision-Language Model Already Knows How to Localize Changes">
 <meta name="citation_author" content="Jae-Woo Kim">
 <meta name="citation_author" content="Hyeongbeom Kim">
@@ -16,9 +16,7 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=13">
-<script defer src="assets/experiment.js"></script>
-<script defer src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=14">
 <script defer src="demo.js?v=6"></script>
 <script defer src="playground.js?v=3"></script>
 
@@ -134,105 +132,21 @@
         <div id="pg-status" role="status">Loading examples…</div>
       </div>
     </div>
-    <p class="pg-note">The masks update as you select heads. Bounding Box + SAM stays fixed for comparison.</p>
+    <p class="pg-takeaway">
+      Within each model, <strong>the same three attention heads</strong> localize changes across
+      <span>street scenes (SF-XL),</span> <span>railway scenes (Nordland),</span>
+      <span>industrial images (MVTecAD),</span> and <span>brain MRI scans (Brain AD).
+      <button popovertarget="pg-credits" aria-label="Dataset credits and licenses" title="Dataset credits and licenses">i</button></span>
+    </p>
+    <div id="pg-credits" popover>
+      <h3>Dataset credits</h3>
+      <p>SF-XL and Nordland are part of <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a>. Brain AD uses the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
+      <p>Industrial images and annotations © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTecAD</a>, Bergmann et al. The resized MVTec examples and their overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <button popovertarget="pg-credits" popovertargetaction="hide" aria-label="Close dataset credits">×</button>
+    </div>
+    <p class="pg-note">Selecting different heads updates the masks while Bounding Box + SAM stays fixed for comparison.</p>
   </section>
 </div>
-<div id="explore"><div id="sticky" class="wrap">
-<div class="hero">
-<div>
-<div class="frames">
-<figure><div class="photo"><img id="before" fetchpriority="high" alt="Original street scene"></div><figcaption>Before</figcaption></figure>
-<figure><div class="photo"><img id="after" fetchpriority="high" alt="Same street at a later time"></div><figcaption>After</figcaption></figure>
-<figure><div class="photo"><img class="base" alt=""><canvas id="mini" aria-label="Predicted change on the before image"></canvas><span id="heroF1" aria-label="F1 for this curated example"></span></div><figcaption style="color:var(--blue)">Prediction</figcaption></figure>
-</div>
-<div class="scene-pick"><button aria-label="Previous scene" id="prev">←</button><button aria-label="Next scene" id="next">→</button><span id="sample"></span></div>
-</div>
-<div class="plot">
-<div class="bar"><select id="model" aria-label="Choose a model for the head explorer"></select><div class="choice"><div class="toggle"><button id="three" aria-pressed="true">3D</button><button id="flat" aria-pressed="false">Grid</button></div><button class="round" aria-label="Reset view" id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle"><path d="M4 11a8 8 0 1 1 2 6 M4 4v7h7"/></svg></button></div></div>
-<div class="graph"><canvas id="chart" aria-label="Attention heads by layer and head index. Height shows positive agreement. Use the arrow keys to inspect adjacent heads." tabindex="0"></canvas><div id="tip" hidden></div></div>
-<div class="bar"><div class="legend"><span><i class="dot"></i>Candidate</span><span><i class="dot hot"></i>Selected</span></div><span class="hint" id="hint">Drag to rotate · Select a head to inspect</span></div>
-</div>
-</div>
-<div class="tourbar"><span class="mono" id="tourtext">Scroll to filter the heads ↓</span><div class="track"><i id="progress"></i></div><button id="tourmode" aria-pressed="true">Scroll mode on</button><a href="#inspect">Skip to inspection ↓</a></div>
-<div id="steps" class="steps"></div><div class="explain"><h3 id="question"></h3><p id="answer" aria-live="polite"></p><button id="advance" class="primary"></button></div>
-</div>
-</div><section id="inspect" class="night"><div class="wrap">
-<div class="row"><div class="eyebrow" id="inspectTitle"></div><select id="pair" aria-label="Scene for attention comparison"></select></div>
-<div class="row"><h2>Why this head?</h2><div class="choice"><label for="layer">Layer</label><select id="layer"></select><label for="head">Head</label><select id="head"></select></div></div>
-<p class="sub" id="probe"></p>
-<div class="row"><div class="choice" id="picks"></div><div id="inputs" class="choice" role="group" aria-label="Attention comparison"><button class="tab">Image pair</button><button class="tab">Identical pair</button><button class="tab">Difference</button></div></div>
-<p class="note" id="mapNote"></p><p role="status" id="loadstatus" hidden></p>
-<div class="inspect" id="inspector">
-<figure><div class="photo"><img class="base" alt=""><canvas id="mapA" aria-label="Positive attention difference on the first image in forward order"></canvas></div><figcaption id="capA">Before first &nbsp;·&nbsp; Δ attention</figcaption></figure>
-<figure><div class="photo"><img class="base" alt=""><canvas id="mapB" aria-label="Positive attention difference on the first image in reverse order"></canvas></div><figcaption id="capB">Before second &nbsp;·&nbsp; Δ attention</figcaption></figure>
-<div class="report" aria-live="polite"><div class="row"><h3 id="headName"></h3><span class="marker" id="status"></span></div><div id="metrics"></div><p id="reason"></p></div>
-</div>
-<p class="note" id="guide"></p>
-</div></section>
-<section id="localize" class="wrap light"><div class="eyebrow">Localization &nbsp; / &nbsp; Qwen3-VL-8B</div>
-<div class="row"><h2>From three heads to <em>one mask.</em></h2><select id="scene" aria-label="Example pair"></select></div>
-<p class="sub">The same three heads are used for every scene. Follow their attention on the before image, then check the prediction against the annotated change.</p>
-<div class="pipeline">
-<div><div id="process"></div><div class="alpha"><label for="alpha">Second-slot weight α</label><select id="alpha"><option>0.3</option><option>0.5</option><option selected>0.7</option><option>0.9</option><option>1.0</option></select><span id="score"></span></div>
-<div class="views" id="views"></div></div>
-<figure class="mask"><div class="photo"><img class="base" alt=""><canvas id="output" aria-label="Change localization output at selected step"></canvas></div><figcaption><span id="outputTitle"></span><span id="sampleName"></span></figcaption></figure>
-</div>
-<p class="note">Curated high-F1 examples from the VL-CMU-CD selection set. Example F1 measures the final mask at the selected α. The annotation is used to score the prediction.</p>
-</section>
-<section id="compare" class="lab"><div class="wrap">
-<div class="eyebrow">Ablation &nbsp; / &nbsp; Qwen3-VL-8B</div>
-<div class="row"><h2>What makes a <em>difference?</em></h2><select id="compareScene" aria-label="Scene for ablation"></select></div>
-<div class="experiment">
-<div>
-<p>Drag the divider to compare two predictions on the same image. Change one component at a time and watch the F1 score.</p>
-<div class="experimentControls" id="switches">
-<label>Attention heads<select id="subset"><option>Random three</option><option selected>Selected three</option></select></label>
-<label>Feature diffusion<input type="checkbox" id="diffuse" checked></label>
-<label>SAM 2 refinement<input type="checkbox" id="refine"></label>
-<label>Mixing weight α<select id="mix"><option>0.3</option><option>0.5</option><option selected>0.7</option><option>0.9</option><option>1.0</option></select></label>
-</div>
-<div class="row"><span id="usedHeads" class="mono"></span><button id="restore">Reset</button></div>
-<div class="outcomes" aria-live="polite"><div>Full method <strong id="refScore"></strong></div><div>Your settings <strong id="tryScore"></strong></div></div>
-<p id="observation" class="sub"></p></div>
-<div><div id="wipe" class="photo">
-<img class="base" alt="Street scene for mask comparison"><canvas id="trialMask" aria-label="Mask under the selected ablation settings"></canvas><canvas id="refMask" aria-label="Full method prediction"></canvas><canvas id="truthEdge" hidden></canvas><span id="split"><b><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></svg></b></span>
-<span class="wipeLeft">Full method</span><span class="wipeRight">Your settings</span>
-<input type="range" aria-label="Width of the full prediction in the comparison" id="divider" min="0" max="100" value="42">
-</div><div class="scene-pick"><label><input type="checkbox" id="outline"> Show annotation outline</label></div></div>
-</div>
-<p class="note">These are single-pair examples from VL-CMU-CD. Random heads use one fixed uniform draw without replacement (NumPy seed 42). Both sides share α. The examples were selected for strong final masks. A score of zero means no overlap with the annotation.</p>
-</div></section>
-<section id="transfer" class="wrap light">
-<div class="eyebrow">Across domains &nbsp; / &nbsp; Qwen3-VL-8B</div>
-<div class="row"><h2>Same heads. <em>Different tasks.</em></h2><div id="galleryOptions" class="toggle"><button>Reference</button><button>Attention</button><button>Prediction</button><button>Annotation</button></div></div>
-<p class="sub">Keep L28H0, L28H3 and L28H2 fixed. The prompt defines what counts as a change. For anomalies, a normal reference replaces the earlier view.</p>
-<div id="gallery">
-<figure><div class="photo"><img id="leaf" loading="lazy" alt="Paper bags on a sidewalk"><canvas id="domain0"></canvas></div><figcaption>Street · VL-CMU-CD</figcaption><h3>Leaf bags</h3><p>Localize the bags that disappear. Changes in foliage and light are irrelevant.</p></figure>
-<figure><div class="photo"><img id="bottle" loading="lazy" alt="A damaged bottle rim"><canvas id="domain1"></canvas></div><figcaption>Industry · MVTecAD</figcaption><h3>Bottle rim</h3><p>Compare the test bottle with an intact reference and locate the damaged edge.</p></figure>
-<figure><div class="photo" id="mri"><span id="scanLabel" hidden>Reference scan omitted</span><canvas id="domain2" aria-label="Spatial map for the MRI example"></canvas></div><figcaption>Brain MRI · BMAD</figcaption><h3>Abnormal region</h3><p>See the spatial response and the MedSAM2 mask. The original scan is omitted.</p></figure>
-</div>
-<p class="note">Curated examples with high overlap at α = 0.7. The street image belongs to the selection set. The industrial and MRI examples show strong predictions chosen from 24 candidates per domain. Attention is scaled per image.</p>
-</section>
-<section id="results" class="light wrap"><div class="eyebrow">Evaluation &nbsp; / &nbsp; F1 (%)</div><div class="row"><h2>Do the heads <em>transfer?</em></h2><div class="toggle"><button id="fixed" aria-pressed="true">Fixed α = 0.7</button><button id="best" aria-pressed="false">Best α per dataset</button></div></div>
-<p class="sub">We select heads once on street scenes and reuse them on new streets, industrial objects and brain MRI scans.</p>
-<div id="scores"></div><p class="sub" id="evaluation"></p>
-<p class="note">Scene scores average image F1. MVTecAD averages the maximum pooled pixel F1 per category. Brain MRI uses pooled pixel F1 at 65% segment coverage. The five-dataset mean excludes VL-CMU-CD.</p>
-</section>
-<section class="wrap" id="resources">
-<div class="eyebrow">Research resources</div><h2>Explore the <em>data.</em></h2>
-<p class="sub">Your Large Vision-Language Model Already Knows How to Localize Changes</p>
-<div class="downloads"><a class="primary" download href="assets/selected-heads.json">Selected heads · JSON ↓</a><button class="primary" id="csv">Head scores · CSV ↓</button><button class="primary" id="permalink">Copy experiment link</button></div>
-<div id="citation"><div class="row"><h3>Cite this work</h3><div class="choice"><a href="assets/citation.bib" download>Download .bib</a><button id="copybib">Copy BibTeX</button></div></div><pre id="bib">@misc{kim2026localizechanges,
-  title = {Your Large Vision-Language Model Already Knows How to Localize Changes},
-  author = {Kim, Jae-Woo and Kim, Hyeongbeom and Kim, Ue-Hwan},
-  year = {2026},
-  eprint = {2612.28977},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2612.28977}
-}</pre></div>
-<details><summary>How the experiments work</summary><p>Each frozen model reads two images and a prompt. For each head we extract attention from the last prompt token to the image tokens of A. The Playground uses a 16 × 16 grid for InternVL3 and Qwen3-VL, and a 27 × 27 grid for LLaVA-OneVision. We compare two signed differences, one for each position of A.</p><pre>Δ₁ = Attn₁(A, B) − Attn₁(A, A)
-Δ₂ = Attn₂(B, A) − Attn₂(A, A)</pre><p>For each order, sum over tokens and average over accepted pairs. Intersect the two top-100 lists. Keep heads with mean cosine agreement of at least 0.5 and mean identical-pair slot similarity at most 0.8. Rank the survivors by agreement. If no captions pass, use all pairs. If no heads clear the location test, rank the response shortlist instead.</p><p>For localization on A, mix the differences with weights 1 − α and α. Clip negative values, normalize per head, then take a geometric mean. Diffuse over a graph of 10 nearest visual neighbors with weight 0.95. Use the 65% coverage rule to select segments. The Playground combines the selected heads’ saved change maps in the browser, then repeats diffusion and segment selection for each view. The attention view shows the normalized change response before diffusion. Scene pairs use the stronger response at each location and the union of masks from both directions. Anomaly examples use the query alone. Brain AD uses MedSAM2. The same four pairs, selected for high mask overlap, are used for every model.</p></details>
-<details><summary>Datasets and credits</summary><p>Street pairs and annotations come from <a href="https://huggingface.co/datasets/Flourish/VL-CMU-CD">VL-CMU-CD</a>. SF-XL and Nordland are two of the three <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a> splits. The demo compares selected InternVL3-14B Bounding Box + SAM predictions with our method on the same image pairs. Street masks combine predictions from both views. Anomaly masks use the test image. Brain MRI maps use the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
-<p>Industrial images and annotations © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTecAD</a>, Bergmann et al. The resized MVTec examples and their overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details>
-</section></main><footer class="wrap row"><span>Jae-Woo Kim · Hyeongbeom Kim · Ue-Hwan Kim</span><a href="#top">Back to top ↑</a></footer>
-</body></html>
+</main>
+</body>
+</html>
