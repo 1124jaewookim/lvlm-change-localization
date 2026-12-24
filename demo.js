@@ -19,7 +19,7 @@
     play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow')
     play.querySelector('path').setAttribute('d', playing ? 'M7 5v14M17 5v14' : 'M7 5v14l11-7z')
     if (playing && visible && !document.hidden && !detail.open)
-      timer = setTimeout(() => show(current + 1), 3000)
+      timer = setTimeout(() => show(current + 1), 2500)
   }
 
   function show(index) {
