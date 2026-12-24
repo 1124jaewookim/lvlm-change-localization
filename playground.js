@@ -143,7 +143,7 @@
     return {heat, pseudo, refined, noResponse}
   }
 
-  const panels = ['Reference', 'Query', 'BBox + SAM', 'Attention', 'Pseudo-mask', 'SAM2 refined'].map((name, i) => {
+  const panels = ['Reference', 'Query', 'Bounding Box + SAM', 'Attention', 'Pseudo-mask', 'Final mask'].map((name, i) => {
     const fig = document.createElement('figure')
     fig.innerHTML = '<figcaption>' + name + '</figcaption><div><canvas width="512" height="512"></canvas></div>'
     if ([2, 4, 5].includes(i)) {
@@ -315,7 +315,6 @@
       data = {...record, frames}
       sample = pair
       image = photo
-      panels[5].firstChild.textContent = slug === 'brain' ? 'MedSAM2 refined' : 'SAM2 refined'
       panels.forEach((panel, i) => {
         const ctx = panel.querySelector('canvas').getContext('2d')
         ctx.drawImage(image, i === 0 ? 0 : size, 0, size, size, 0, 0, size, size)
