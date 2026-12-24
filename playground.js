@@ -348,8 +348,11 @@
     const tip = get('tip')
     tip.textContent = format(hovered)
     tip.hidden = false
-    tip.style.left = Math.min(grid.clientWidth-48, Math.max(48, e.offsetX)) + 'px'
-    tip.style.top = (e.offsetY-8) + 'px'
+    // Anchor the tooltip to the dot even when the page is scaled.
+    const x = (Math.floor(hovered / data.heads) + .5) / data.layers
+    const y = (hovered % data.heads + .5) / data.heads
+    tip.style.left = 'clamp(48px, ' + x * 100 + '%, 100% - 48px)'
+    tip.style.top = 'calc(' + y * 100 + '% - 8px)'
     drawGrid()
   }
   grid.onpointerleave = () => {

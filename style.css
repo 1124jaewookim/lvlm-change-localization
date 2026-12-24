@@ -156,6 +156,9 @@ h1 em{font-size:1.14em}
  font-family:Inter,Arial,sans-serif;
  padding:clamp(30px,3.6vw,56px) 20px clamp(36px,4.6vw,72px)
 }
+/* Keep phone controls at their original touch size. */
+@media screen and (min-width:768px){.paper-intro{zoom:.9}}
+@media screen and (min-width:1024px){.paper-intro{zoom:.8}}
 .venue,.byline,.paper-buttons,.paper-buttons>*{display:flex;align-items:center;justify-content:center}
 .venue{gap:10px;color:#35414d;font-size:24px;font-weight:600;letter-spacing:-.8px}
 .venue img{height:32px;width:auto}
