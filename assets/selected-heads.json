@@ -1,0 +1,266 @@
+[
+  {
+    "name": "Qwen3-VL-8B",
+    "rows": 36,
+    "cols": 32,
+    "used": 398,
+    "total": 429,
+    "heads": [
+      [
+        28,
+        0
+      ],
+      [
+        28,
+        3
+      ],
+      [
+        28,
+        2
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "InternVL3-14B",
+    "rows": 48,
+    "cols": 40,
+    "used": 408,
+    "total": 429,
+    "heads": [
+      [
+        37,
+        34
+      ],
+      [
+        38,
+        38
+      ],
+      [
+        38,
+        35
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "Qwen3-VL-2B",
+    "rows": 28,
+    "cols": 16,
+    "used": 289,
+    "total": 429,
+    "heads": [
+      [
+        26,
+        15
+      ],
+      [
+        24,
+        6
+      ],
+      [
+        25,
+        12
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "Qwen3-VL-4B",
+    "rows": 36,
+    "cols": 32,
+    "used": 353,
+    "total": 429,
+    "heads": [
+      [
+        28,
+        0
+      ],
+      [
+        31,
+        29
+      ],
+      [
+        34,
+        30
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "Qwen3-VL-30B-A3B",
+    "rows": 48,
+    "cols": 32,
+    "used": 287,
+    "total": 429,
+    "heads": [
+      [
+        42,
+        10
+      ],
+      [
+        42,
+        14
+      ],
+      [
+        41,
+        19
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "Qwen3-VL-32B",
+    "rows": 64,
+    "cols": 64,
+    "used": 400,
+    "total": 429,
+    "heads": [
+      [
+        55,
+        37
+      ],
+      [
+        58,
+        61
+      ],
+      [
+        55,
+        22
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "Qwen3-VL-235B-A22B",
+    "rows": 94,
+    "cols": 64,
+    "used": 396,
+    "total": 429,
+    "heads": [
+      [
+        83,
+        10
+      ],
+      [
+        81,
+        33
+      ],
+      [
+        83,
+        53
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "InternVL3-1B",
+    "rows": 24,
+    "cols": 14,
+    "used": 16,
+    "total": 429,
+    "heads": [
+      [
+        18,
+        1
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        16,
+        3
+      ]
+    ],
+    "fallback": true
+  },
+  {
+    "name": "InternVL3-2B",
+    "rows": 28,
+    "cols": 12,
+    "used": 0,
+    "total": 429,
+    "heads": [
+      [
+        3,
+        11
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "fallback": true
+  },
+  {
+    "name": "InternVL3-8B",
+    "rows": 28,
+    "cols": 28,
+    "used": 194,
+    "total": 429,
+    "heads": [
+      [
+        23,
+        6
+      ],
+      [
+        26,
+        17
+      ],
+      [
+        23,
+        11
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "InternVL3-38B",
+    "rows": 64,
+    "cols": 40,
+    "used": 387,
+    "total": 429,
+    "heads": [
+      [
+        56,
+        28
+      ],
+      [
+        54,
+        35
+      ],
+      [
+        55,
+        31
+      ]
+    ],
+    "fallback": false
+  },
+  {
+    "name": "InternVL3-78B",
+    "rows": 80,
+    "cols": 64,
+    "used": 422,
+    "total": 429,
+    "heads": [
+      [
+        73,
+        1
+      ],
+      [
+        68,
+        17
+      ],
+      [
+        62,
+        1
+      ]
+    ],
+    "fallback": false
+  }
+]
