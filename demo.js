@@ -6,7 +6,7 @@
     {name: 'Brain AD', slug: 'brain'}
   ]
   const labels = ['Reference', 'Query', 'InternVL3-14B', 'Ours']
-  const count = 4
+  const count = 7
   const get = id => document.getElementById('demo-' + id)
   const grid = get('grid'), detail = get('detail'), play = get('play')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -32,9 +32,14 @@
       const outline = panel.querySelector('use')
       const id = sampleId(dataset, current)
       // Keep the previous outline in place until its replacement image is loaded.
-      img.onload = () => outline.setAttribute('href', 'assets/demo/gt.svg#' + id)
+      img.onload = () => outline.setAttribute('href', 'assets/demo/gt.svg?v=2#' + id)
       img.src = url(dataset, current)
     })
+    // Warm just the next four images instead of downloading every example at once.
+    if (visible) for (const dataset of datasets) {
+      const next = new Image()
+      next.src = url(dataset, (current + 1) % count)
+    }
     schedule()
   }
 
@@ -76,18 +81,8 @@
   motion.onchange = () => { playing = !motion.matches; schedule() }
   document.addEventListener('visibilitychange', schedule)
   show(0)
-  let prefetched = false
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
-    if (visible && !prefetched) {
-      prefetched = true
-      for (const dataset of datasets) {
-        for (let i = 1; i < count; i++) {
-          const img = new Image()
-          img.src = url(dataset, i)
-        }
-      }
-    }
     schedule()
   }).observe(grid)
 })()

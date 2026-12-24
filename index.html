@@ -16,10 +16,11 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script defer src="assets/experiment.js"></script>
 <script defer src="app.js?v=2"></script>
-<script defer src="demo.js?v=4"></script>
+<script defer src="demo.js?v=5"></script>
+<script defer src="playground.js"></script>
 
 </head>
 <body id="top">
@@ -74,9 +75,6 @@
       <button id="demo-prev" aria-label="Previous examples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span id="demo-position"></span>
       <button id="demo-next" aria-label="Next examples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <a href="assets/demo/comparison.gif?v=6" download aria-label="Download comparison GIF">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>GIF
-      </a>
     </div>
     <dialog id="demo-detail" aria-labelledby="demo-detail-title">
       <form method="dialog"><button aria-label="Close comparison">×</button></form>
@@ -91,6 +89,48 @@
       </div>
       <div class="gt-key">GT mask</div>
     </dialog>
+  </section>
+  <section id="playground" aria-labelledby="play-title">
+    <h2 id="play-title">Playground</h2>
+    <p class="pg-intro">Pick a dot to try one attention head, or combine the three we found.</p>
+    <div class="pg-tools">
+      <select id="pg-model" aria-label="Playground model">
+        <option value="0">InternVL3-14B</option>
+        <option value="1">Qwen3-VL-8B</option>
+        <option value="2">LLaVA-OneVision-7B</option>
+      </select>
+      <div id="pg-scenes" role="group" aria-label="Image pair">
+        <button data-scene="sfxl" aria-pressed="true">SF-XL</button>
+        <button data-scene="mvtec" aria-pressed="false">MVTec AD</button>
+        <button data-scene="nordland" aria-pressed="false">Nordland</button>
+        <button data-scene="brain" aria-pressed="false">Brain AD</button>
+      </div>
+    </div>
+    <div class="pg-body" id="pg-body" aria-busy="true">
+      <div class="pg-picker">
+        <div class="pg-heading"><h3>Attention heads</h3><span id="pg-count"></span></div>
+        <div class="pg-map">
+          <canvas id="pg-grid" tabindex="0" aria-label="Attention heads. Left and right change layer, up and down change head."></canvas>
+          <span id="pg-tip" hidden></span>
+        </div>
+        <div class="pg-select">
+          <label>Layer <select id="pg-layer"></select></label>
+          <label>Head <select id="pg-head"></select></label>
+          <button id="pg-random" title="Random head" aria-label="Random head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg></button>
+        </div>
+        <button id="pg-ours" aria-pressed="true">Use our 3 heads</button>
+        <div id="pg-picks" role="group" aria-label="Inspect a selected head individually"></div>
+      </div>
+      <div class="pg-results">
+        <div class="pg-heading">
+          <h3 id="pg-selection" aria-live="polite">Our 3 heads</h3>
+          <label class="pg-gt"><input id="pg-truth" type="checkbox" checked> GT mask</label>
+        </div>
+        <div id="pg-panels"></div>
+        <div id="pg-status" role="status">Loading examples…</div>
+      </div>
+    </div>
+    <p class="pg-note">These examples replay saved predictions. The BBox + SAM baseline stays fixed when you change heads.</p>
   </section>
 </div>
 <div id="explore"><div id="sticky" class="wrap">
@@ -186,8 +226,8 @@
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2612.28977}
 }</pre></div>
-<details><summary>How the experiments work</summary><p>Each frozen model reads two images and a prompt. For each head we extract attention from the last prompt token to the 16 × 16 image tokens of A. We compare two signed differences, one for each position of A.</p><pre>Δ₁ = Attn₁(A, B) − Attn₁(A, A)
-Δ₂ = Attn₂(B, A) − Attn₂(A, A)</pre><p>For each order, sum over tokens and average over accepted pairs. Intersect the two top-100 lists. Keep heads with mean cosine agreement of at least 0.5 and mean identical-pair slot similarity at most 0.8. Rank the survivors by agreement. If no captions pass, use all pairs. If no heads clear the location test, rank the response shortlist instead.</p><p>For localization on A, mix the differences with weights 1 − α and α. Clip negative values, normalize per head, then take a geometric mean. Diffuse over a graph of 10 nearest visual neighbors with weight 0.95. Use the 65% coverage rule to select segments. The demos replay saved experiments in your browser.</p></details>
+<details><summary>How the experiments work</summary><p>Each frozen model reads two images and a prompt. For each head we extract attention from the last prompt token to the image tokens of A. The Playground uses a 16 × 16 grid for InternVL3 and Qwen3-VL, and a 27 × 27 grid for LLaVA-OneVision. We compare two signed differences, one for each position of A.</p><pre>Δ₁ = Attn₁(A, B) − Attn₁(A, A)
+Δ₂ = Attn₂(B, A) − Attn₂(A, A)</pre><p>For each order, sum over tokens and average over accepted pairs. Intersect the two top-100 lists. Keep heads with mean cosine agreement of at least 0.5 and mean identical-pair slot similarity at most 0.8. Rank the survivors by agreement. If no captions pass, use all pairs. If no heads clear the location test, rank the response shortlist instead.</p><p>For localization on A, mix the differences with weights 1 − α and α. Clip negative values, normalize per head, then take a geometric mean. Diffuse over a graph of 10 nearest visual neighbors with weight 0.95. Use the 65% coverage rule to select segments. The Playground replays each head separately and the selected triplet jointly. The attention view shows the normalized change response before diffusion. Scene pairs use the stronger response at each location and the union of masks from both directions. Anomaly examples use the query alone. Brain AD uses MedSAM2. The same four pairs, selected for high mask overlap, are used for every model.</p></details>
 <details><summary>Datasets and credits</summary><p>Street pairs and annotations come from <a href="https://huggingface.co/datasets/Flourish/VL-CMU-CD">VL-CMU-CD</a>. SF-XL and Nordland are two of the three <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a> splits. The demo compares selected InternVL3-14B bounding box + SAM predictions with our method on the same image pairs. Street masks combine predictions from both views. Anomaly masks use the test image. Brain MRI maps use the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
 <p>Industrial images and annotations © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTec AD</a>, Bergmann et al. The resized MVTec examples and their overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details>
 </section></main><footer class="wrap row"><span>Jae-Woo Kim · Hyeongbeom Kim · Ue-Hwan Kim</span><a href="#top">Back to top ↑</a></footer>
