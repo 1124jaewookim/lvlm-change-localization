@@ -16,10 +16,10 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="assets/experiment.js"></script>
 <script defer src="app.js?v=2"></script>
-<script defer src="demo.js"></script>
+<script defer src="demo.js?v=2"></script>
 
 </head>
 <body id="top">
@@ -63,9 +63,7 @@
   <section id="demo" aria-labelledby="demo-title">
     <div id="demo-figure">
       <h2 id="demo-title">Demo</h2>
-      <p class="demo-caption">InternVL3-14B <span>·</span> BBox + SAM → <strong>Ours</strong></p>
       <div id="demo-grid"></div>
-      <p class="demo-note">Selected high-F1 examples. Scores show pixel F1 (%) for each pair.</p>
     </div>
     <div class="demo-controls">
       <button id="demo-play" aria-label="Pause slideshow">
@@ -74,14 +72,14 @@
       <button id="demo-prev" aria-label="Previous examples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span id="demo-position"></span>
       <button id="demo-next" aria-label="Next examples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <a href="assets/demo/comparison.gif" download aria-label="Download comparison GIF">
+      <a href="assets/demo/comparison.gif?v=2" download aria-label="Download comparison GIF">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>GIF
       </a>
     </div>
     <dialog id="demo-detail" aria-labelledby="demo-detail-title">
       <form method="dialog"><button aria-label="Close comparison">×</button></form>
       <h3 id="demo-detail-title"></h3>
-      <div class="demo-images"></div>
+      <div class="demo-scroll"><div class="demo-images"></div></div>
     </dialog>
   </section>
 </div>
@@ -180,7 +178,7 @@
 }</pre></div>
 <details><summary>How the experiments work</summary><p>Each frozen model reads two images and a prompt. For each head we extract attention from the last prompt token to the 16 × 16 image tokens of A. We compare two signed differences, one for each position of A.</p><pre>Δ₁ = Attn₁(A, B) − Attn₁(A, A)
 Δ₂ = Attn₂(B, A) − Attn₂(A, A)</pre><p>For each order, sum over tokens and average over accepted pairs. Intersect the two top-100 lists. Keep heads with mean cosine agreement of at least 0.5 and mean identical-pair slot similarity at most 0.8. Rank the survivors by agreement. If no captions pass, use all pairs. If no heads clear the location test, rank the response shortlist instead.</p><p>For localization on A, mix the differences with weights 1 − α and α. Clip negative values, normalize per head, then take a geometric mean. Diffuse over a graph of 10 nearest visual neighbors with weight 0.95. Use the 65% coverage rule to select segments. The demos replay saved experiments in your browser.</p></details>
-<details><summary>Datasets and credits</summary><p>Street pairs and annotations come from <a href="https://huggingface.co/datasets/Flourish/VL-CMU-CD">VL-CMU-CD</a>. SF-XL and Nordland are two of the three <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a> splits. Street masks combine predictions from both views. Anomaly masks use the test image. Brain MRI maps use the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
+<details><summary>Datasets and credits</summary><p>Street pairs and annotations come from <a href="https://huggingface.co/datasets/Flourish/VL-CMU-CD">VL-CMU-CD</a>. SF-XL and Nordland are two of the three <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a> splits. The demo compares selected InternVL3-14B bounding box + SAM predictions with our method on the same image pairs. Street masks combine predictions from both views. Anomaly masks use the test image. Brain MRI maps use the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
 <p>Industrial images and annotations © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTec AD</a>, Bergmann et al. The resized MVTec examples and their overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details>
 </section></main><footer class="wrap row"><span>Jae-Woo Kim · Hyeongbeom Kim · Ue-Hwan Kim</span><a href="#top">Back to top ↑</a></footer>
 </body></html>
