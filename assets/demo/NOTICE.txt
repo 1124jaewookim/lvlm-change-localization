@@ -1,0 +1,10 @@
+SF-XL and Nordland are part of ChangeVPR.
+https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection
+
+Brain AD uses the Brain subset of BMAD.
+https://github.com/DorisBao/BMAD
+
+Industrial images and annotations © MVTec Software GmbH, MVTecAD, Bergmann et al.
+https://www.mvtec.com/research-teaching/datasets/mvtec-ad
+The resized MVTec examples and their overlays are shared under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
