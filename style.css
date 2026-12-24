@@ -266,8 +266,9 @@ h1 em{font-size:1.14em}
 
 /* Playground */
 #playground{max-width:1130px;padding:0;margin:clamp(48px,6vw,84px) auto 0;scroll-margin-top:22px}
-#playground h2{margin-bottom:8px}
-.pg-intro,.pg-takeaway{font:400 clamp(16px,1.55vw,19px)/1.45 var(--serif);color:#484955;text-wrap:balance}
+#playground h2,#relevant-works h2,#bibtex h2{margin-bottom:8px}
+.section-intro{margin:0 auto 20px}
+.pg-intro,.pg-takeaway,.section-intro{font:400 clamp(16px,1.55vw,19px)/1.45 var(--serif);color:#484955;text-wrap:balance}
 .pg-tools,#pg-scenes,.pg-heading,.pg-select,.pg-select label,#pg-picks,.pg-gt{display:flex;align-items:center}
 .pg-tools{justify-content:center;gap:24px;margin:24px auto;font-size:14px}
 #playground select{background:#fff;border:1px solid #d8d6e2;color:#2c263d;letter-spacing:-.025em;font-weight:550;font-size:14px;border-radius:9px;padding:8px;min-width:0}
