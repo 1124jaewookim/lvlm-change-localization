@@ -319,7 +319,9 @@ function syncScroll(){
  if(lastScroll!==step){lastScroll=step;if(stage!==step)go(step)}
 }
 window.addEventListener('resize',measure)
-new ResizeObserver(measure).observe(panel)
+const layoutObserver=new ResizeObserver(measure)
+layoutObserver.observe(panel)
+layoutObserver.observe(document.querySelector('.paper-intro'))
 window.addEventListener('scroll',syncScroll,{passive:true})
 $('tourmode').onclick=()=>{
  const align=panel.getBoundingClientRect().top+scrollY
