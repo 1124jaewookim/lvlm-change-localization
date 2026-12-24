@@ -16,11 +16,11 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script defer src="assets/experiment.js"></script>
-<script defer src="app.js?v=2"></script>
-<script defer src="demo.js?v=5"></script>
-<script defer src="playground.js"></script>
+<script defer src="app.js?v=3"></script>
+<script defer src="demo.js?v=6"></script>
+<script defer src="playground.js?v=2"></script>
 
 </head>
 <body id="top">
@@ -92,7 +92,7 @@
   </section>
   <section id="playground" aria-labelledby="play-title">
     <h2 id="play-title">Playground</h2>
-    <p class="pg-intro">Pick a dot to try one attention head, or combine the three we found.</p>
+    <p class="pg-intro">Click dots to combine attention heads. Click again to remove them.</p>
     <div class="pg-tools">
       <select id="pg-model" aria-label="Playground model">
         <option value="0">InternVL3-14B</option>
@@ -101,8 +101,8 @@
       </select>
       <div id="pg-scenes" role="group" aria-label="Image pair">
         <button data-scene="sfxl" aria-pressed="true">SF-XL</button>
-        <button data-scene="mvtec" aria-pressed="false">MVTec AD</button>
         <button data-scene="nordland" aria-pressed="false">Nordland</button>
+        <button data-scene="mvtec" aria-pressed="false">MVTecAD</button>
         <button data-scene="brain" aria-pressed="false">Brain AD</button>
       </div>
     </div>
@@ -110,27 +110,31 @@
       <div class="pg-picker">
         <div class="pg-heading"><h3>Attention heads</h3><span id="pg-count"></span></div>
         <div class="pg-map">
-          <canvas id="pg-grid" tabindex="0" aria-label="Attention heads. Left and right change layer, up and down change head."></canvas>
+          <canvas id="pg-grid" tabindex="0" aria-label="Attention heads. Move with the arrow keys and press Space to toggle a head."></canvas>
           <span id="pg-tip" hidden></span>
         </div>
         <div class="pg-select">
           <label>Layer <select id="pg-layer"></select></label>
           <label>Head <select id="pg-head"></select></label>
-          <button id="pg-random" title="Random head" aria-label="Random head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg></button>
+          <button id="pg-add" disabled title="Add head" aria-label="Add head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="pg-random" title="Add a random head" aria-label="Add a random head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg></button>
         </div>
-        <button id="pg-ours" aria-pressed="true">Use our 3 heads</button>
-        <div id="pg-picks" role="group" aria-label="Inspect a selected head individually"></div>
+        <div id="pg-chosen">
+          <div id="pg-picks" role="group" aria-label="Selected heads. Click to remove."></div>
+          <button id="pg-clear" disabled>Clear</button>
+        </div>
+        <button id="pg-ours" aria-pressed="false">Use our 3 heads</button>
       </div>
       <div class="pg-results">
         <div class="pg-heading">
-          <h3 id="pg-selection" aria-live="polite">Our 3 heads</h3>
+          <h3 id="pg-selection" aria-live="polite">Results</h3>
           <label class="pg-gt"><input id="pg-truth" type="checkbox" checked> GT mask</label>
         </div>
         <div id="pg-panels"></div>
         <div id="pg-status" role="status">Loading examples…</div>
       </div>
     </div>
-    <p class="pg-note">These examples replay saved predictions. The BBox + SAM baseline stays fixed when you change heads.</p>
+    <p class="pg-note">The masks update as you select heads. BBox + SAM stays fixed for comparison.</p>
   </section>
 </div>
 <div id="explore"><div id="sticky" class="wrap">
@@ -204,7 +208,7 @@
 <p class="sub">Keep L28H0, L28H3 and L28H2 fixed. The prompt defines what counts as a change. For anomalies, a normal reference replaces the earlier view.</p>
 <div id="gallery">
 <figure><div class="photo"><img id="leaf" loading="lazy" alt="Paper bags on a sidewalk"><canvas id="domain0"></canvas></div><figcaption>Street · VL-CMU-CD</figcaption><h3>Leaf bags</h3><p>Localize the bags that disappear. Changes in foliage and light are irrelevant.</p></figure>
-<figure><div class="photo"><img id="bottle" loading="lazy" alt="A damaged bottle rim"><canvas id="domain1"></canvas></div><figcaption>Industry · MVTec AD</figcaption><h3>Bottle rim</h3><p>Compare the test bottle with an intact reference and locate the damaged edge.</p></figure>
+<figure><div class="photo"><img id="bottle" loading="lazy" alt="A damaged bottle rim"><canvas id="domain1"></canvas></div><figcaption>Industry · MVTecAD</figcaption><h3>Bottle rim</h3><p>Compare the test bottle with an intact reference and locate the damaged edge.</p></figure>
 <figure><div class="photo" id="mri"><span id="scanLabel" hidden>Reference scan omitted</span><canvas id="domain2" aria-label="Spatial map for the MRI example"></canvas></div><figcaption>Brain MRI · BMAD</figcaption><h3>Abnormal region</h3><p>See the spatial response and the MedSAM2 mask. The original scan is omitted.</p></figure>
 </div>
 <p class="note">Curated examples with high overlap at α = 0.7. The street image belongs to the selection set. The industrial and MRI examples show strong predictions chosen from 24 candidates per domain. Attention is scaled per image.</p>
@@ -212,7 +216,7 @@
 <section id="results" class="light wrap"><div class="eyebrow">Evaluation &nbsp; / &nbsp; F1 (%)</div><div class="row"><h2>Do the heads <em>transfer?</em></h2><div class="toggle"><button id="fixed" aria-pressed="true">Fixed α = 0.7</button><button id="best" aria-pressed="false">Best α per dataset</button></div></div>
 <p class="sub">We select heads once on street scenes and reuse them on new streets, industrial objects and brain MRI scans.</p>
 <div id="scores"></div><p class="sub" id="evaluation"></p>
-<p class="note">Scene scores average image F1. MVTec AD averages the maximum pooled pixel F1 per category. Brain MRI uses pooled pixel F1 at 65% segment coverage. The five-dataset mean excludes VL-CMU-CD.</p>
+<p class="note">Scene scores average image F1. MVTecAD averages the maximum pooled pixel F1 per category. Brain MRI uses pooled pixel F1 at 65% segment coverage. The five-dataset mean excludes VL-CMU-CD.</p>
 </section>
 <section class="wrap" id="resources">
 <div class="eyebrow">Research resources</div><h2>Explore the <em>data.</em></h2>
@@ -227,8 +231,8 @@
   url = {https://arxiv.org/abs/2612.28977}
 }</pre></div>
 <details><summary>How the experiments work</summary><p>Each frozen model reads two images and a prompt. For each head we extract attention from the last prompt token to the image tokens of A. The Playground uses a 16 × 16 grid for InternVL3 and Qwen3-VL, and a 27 × 27 grid for LLaVA-OneVision. We compare two signed differences, one for each position of A.</p><pre>Δ₁ = Attn₁(A, B) − Attn₁(A, A)
-Δ₂ = Attn₂(B, A) − Attn₂(A, A)</pre><p>For each order, sum over tokens and average over accepted pairs. Intersect the two top-100 lists. Keep heads with mean cosine agreement of at least 0.5 and mean identical-pair slot similarity at most 0.8. Rank the survivors by agreement. If no captions pass, use all pairs. If no heads clear the location test, rank the response shortlist instead.</p><p>For localization on A, mix the differences with weights 1 − α and α. Clip negative values, normalize per head, then take a geometric mean. Diffuse over a graph of 10 nearest visual neighbors with weight 0.95. Use the 65% coverage rule to select segments. The Playground replays each head separately and the selected triplet jointly. The attention view shows the normalized change response before diffusion. Scene pairs use the stronger response at each location and the union of masks from both directions. Anomaly examples use the query alone. Brain AD uses MedSAM2. The same four pairs, selected for high mask overlap, are used for every model.</p></details>
+Δ₂ = Attn₂(B, A) − Attn₂(A, A)</pre><p>For each order, sum over tokens and average over accepted pairs. Intersect the two top-100 lists. Keep heads with mean cosine agreement of at least 0.5 and mean identical-pair slot similarity at most 0.8. Rank the survivors by agreement. If no captions pass, use all pairs. If no heads clear the location test, rank the response shortlist instead.</p><p>For localization on A, mix the differences with weights 1 − α and α. Clip negative values, normalize per head, then take a geometric mean. Diffuse over a graph of 10 nearest visual neighbors with weight 0.95. Use the 65% coverage rule to select segments. The Playground combines the selected heads’ saved change maps in the browser, then repeats diffusion and segment selection for each view. The attention view shows the normalized change response before diffusion. Scene pairs use the stronger response at each location and the union of masks from both directions. Anomaly examples use the query alone. Brain AD uses MedSAM2. The same four pairs, selected for high mask overlap, are used for every model.</p></details>
 <details><summary>Datasets and credits</summary><p>Street pairs and annotations come from <a href="https://huggingface.co/datasets/Flourish/VL-CMU-CD">VL-CMU-CD</a>. SF-XL and Nordland are two of the three <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a> splits. The demo compares selected InternVL3-14B bounding box + SAM predictions with our method on the same image pairs. Street masks combine predictions from both views. Anomaly masks use the test image. Brain MRI maps use the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
-<p>Industrial images and annotations © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTec AD</a>, Bergmann et al. The resized MVTec examples and their overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details>
+<p>Industrial images and annotations © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTecAD</a>, Bergmann et al. The resized MVTec examples and their overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details>
 </section></main><footer class="wrap row"><span>Jae-Woo Kim · Hyeongbeom Kim · Ue-Hwan Kim</span><a href="#top">Back to top ↑</a></footer>
 </body></html>

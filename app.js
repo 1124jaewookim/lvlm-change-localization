@@ -223,7 +223,7 @@ $('prev').onclick=()=>scene(sc-1);$('next').onclick=()=>scene(sc+1);$('scene').o
 function results(best){
  pressed($('fixed'),!best);pressed($('best'),best)
  const rows=best?[[67.8,67.8,41.6,35.6,75.8,57.7],[69.7,71.6,43.3,34.2,68.0,57.3]]:[[67.1,67.6,41.6,35.6,75.2,57.4],[69.7,69.8,40.4,34.2,67.1,56.2]]
- $('scores').innerHTML='<div class="tbl"><table><thead><tr>'+['Model','SF-XL','StLucia','Nordland','MVTec AD','Brain MRI','Mean'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+models[i].name+'</td>'+r.map(v=>'<td>'+v.toFixed(1)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ $('scores').innerHTML='<div class="tbl"><table><thead><tr>'+['Model','SF-XL','StLucia','Nordland','MVTecAD','Brain MRI','Mean'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+models[i].name+'</td>'+r.map(v=>'<td>'+v.toFixed(1)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
  write('evaluation',best?'Each dataset’s ground truth is used to pick its best α from 0.3, 0.5, 0.7, 0.9 and 1.0. This is a tuned comparison.':'One fixed mixing weight (α = 0.7) is used across all five datasets. The demo control above only changes the example images.')
 }
 $('fixed').onclick=()=>results(false);$('best').onclick=()=>results(true)

@@ -1,8 +1,8 @@
 (() => {
   const datasets = [
     {name: 'SF-XL', slug: 'sfxl'},
-    {name: 'MVTec AD', slug: 'mvtec'},
     {name: 'Nordland', slug: 'nordland'},
+    {name: 'MVTecAD', slug: 'mvtec'},
     {name: 'Brain AD', slug: 'brain'}
   ]
   const labels = ['Reference', 'Query', 'InternVL3-14B', 'Ours']
