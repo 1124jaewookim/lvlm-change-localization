@@ -225,6 +225,14 @@
     get('add').querySelector('path').setAttribute('d', remove ? 'M5 12h14' : 'M5 12h14M12 5v14')
   }
 
+  // Use the same cell centers for the hover label and the three selected markers.
+  function cellCenter(i) {
+    return {
+      x: (Math.floor(i / data.heads) + .5) * 100 / data.layers + '%',
+      y: (i % data.heads + .5) * 100 / data.heads + '%'
+    }
+  }
+
   function render() {
     const ids = [...selected]
     const joint = ids.length === 3 && data.top.every(i => selected.has(i))
@@ -233,6 +241,13 @@
     get('selection').textContent = title
     grid.setAttribute('aria-label', title + '. Move with the arrow keys and press Space to toggle a head.')
     get('ours').setAttribute('aria-pressed', joint)
+    get('highlights').replaceChildren(...(joint ? ids : []).map(i => {
+      const marker = document.createElement('span')
+      const {x, y} = cellCenter(i)
+      marker.style.left = x
+      marker.style.top = y
+      return marker
+    }))
     get('clear').disabled = !ids.length
     get('random').disabled = ids.length === data.layers * data.heads
     get('picks').replaceChildren(...ids.map(i => {
@@ -348,11 +363,9 @@
     const tip = get('tip')
     tip.textContent = format(hovered)
     tip.hidden = false
-    // Anchor the tooltip to the dot even when the page is scaled.
-    const x = (Math.floor(hovered / data.heads) + .5) / data.layers
-    const y = (hovered % data.heads + .5) / data.heads
-    tip.style.left = 'clamp(48px, ' + x * 100 + '%, 100% - 48px)'
-    tip.style.top = 'calc(' + y * 100 + '% - 8px)'
+    const {x, y} = cellCenter(hovered)
+    tip.style.left = 'clamp(48px, ' + x + ', 100% - 48px)'
+    tip.style.top = 'calc(' + y + ' - 8px)'
     drawGrid()
   }
   grid.onpointerleave = () => {

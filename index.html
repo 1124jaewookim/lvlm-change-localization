@@ -18,9 +18,9 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script defer src="demo.js?v=7"></script>
-<script defer src="playground.js?v=4"></script>
+<script defer src="playground.js?v=5"></script>
 
 </head>
 <body id="top">
@@ -112,6 +112,7 @@
         <div class="pg-heading"><h3>Attention heads</h3><span id="pg-count"></span></div>
         <div class="pg-map">
           <canvas id="pg-grid" tabindex="0" aria-label="Attention heads. Move with the arrow keys and press Space to toggle a head."></canvas>
+          <span id="pg-highlights" aria-hidden="true"></span>
           <span id="pg-tip" hidden></span>
         </div>
         <div class="pg-select">
@@ -124,7 +125,13 @@
           <div id="pg-picks" role="group" aria-label="Selected heads. Click to remove."></div>
           <button id="pg-clear" disabled>Clear</button>
         </div>
-        <button id="pg-ours" aria-pressed="false">Use our 3 heads</button>
+        <button id="pg-ours" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 4Q11 13 20 14Q11 15 10 24Q9 15 0 14Q9 13 10 4Z"/>
+            <path d="M19 0Q19.5 5.5 25 6Q19.5 6.5 19 12Q18.5 6.5 13 6Q18.5 5.5 19 0Z"/>
+          </svg>
+          Use our 3 heads
+        </button>
       </div>
       <div class="pg-results">
         <div class="pg-heading">
