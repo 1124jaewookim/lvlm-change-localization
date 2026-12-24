@@ -16,9 +16,10 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="assets/experiment.js"></script>
 <script defer src="app.js?v=2"></script>
+<script defer src="demo.js"></script>
 
 </head>
 <body id="top">
@@ -57,7 +58,31 @@
   </figure>
   <section id="abstract" aria-labelledby="abstract-title">
     <h2 id="abstract-title">Abstract</h2>
-    <p>Visual change understanding necessitates both seeing and saying. However, existing approaches typically realize only one of these capabilities: LVLMs excel at saying changes but struggle to precisely see them, whereas localization-only methods can accurately see changes but lack the semantic capacity to say what those changes represent. <strong style="font-weight:700">To fill this gap, we endow LVLMs with the ability to reliably see changes.</strong> By investigating the attention head representations in frozen LVLMs, we find that a small subset of attention heads (≤0.7% of all attention heads) already encodes change-informative spatial evidence. We excavate these heads by measuring their attention sum deviation from an unchanged self-reference baseline and their spatial consistency across both image directions. Despite being selected without pixel-level supervision, these heads produce responses that closely align with the ground truth. Furthermore, we diffuse their attention through semantic affinities extracted from the frozen vision encoder—rendering stable maps for effective SAM refinements. Extensive experiments across diverse change localization benchmarks demonstrate that our training-free framework substantially surpasses LVLM-based baselines and matches dedicated localization-only approaches. Our results suggest that LVLMs encode an innate spatial understanding of changes via distinct attention patterns, which, combined with their world knowledge and strong descriptive capabilities, enables comprehensive and generalizable change understanding.</p>
+    <p>Visual change understanding necessitates both seeing and saying. However, existing approaches typically realize only one of these capabilities: LVLMs excel at saying changes but struggle to precisely see them, whereas localization-only methods can accurately see changes but lack the semantic capacity to say what those changes represent. <strong>To fill this gap, we endow LVLMs with the ability to reliably see changes.</strong> By investigating the attention head representations in frozen LVLMs, we find that a small subset of attention heads (≤0.7% of all attention heads) already encodes change-informative spatial evidence. We excavate these heads by measuring their attention sum deviation from an unchanged self-reference baseline and their spatial consistency across both image directions. Despite being selected without pixel-level supervision, these heads produce responses that closely align with the ground truth. Furthermore, we diffuse their attention through semantic affinities extracted from the frozen vision encoder—rendering stable maps for effective SAM refinements. Extensive experiments across diverse change localization benchmarks demonstrate that our training-free framework substantially surpasses LVLM-based baselines and matches dedicated localization-only approaches. Our results suggest that LVLMs encode an innate spatial understanding of changes via distinct attention patterns, which, combined with their world knowledge and strong descriptive capabilities, enables comprehensive and generalizable change understanding.</p>
+  </section>
+  <section id="demo" aria-labelledby="demo-title">
+    <div id="demo-figure">
+      <h2 id="demo-title">Demo</h2>
+      <p class="demo-caption">InternVL3-14B <span>·</span> BBox + SAM → <strong>Ours</strong></p>
+      <div id="demo-grid"></div>
+      <p class="demo-note">Selected high-F1 examples. Scores show pixel F1 (%) for each pair.</p>
+    </div>
+    <div class="demo-controls">
+      <button id="demo-play" aria-label="Pause slideshow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke-width="4"/></svg>
+      </button>
+      <button id="demo-prev" aria-label="Previous examples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="demo-position"></span>
+      <button id="demo-next" aria-label="Next examples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <a href="assets/demo/comparison.gif" download aria-label="Download comparison GIF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>GIF
+      </a>
+    </div>
+    <dialog id="demo-detail" aria-labelledby="demo-detail-title">
+      <form method="dialog"><button aria-label="Close comparison">×</button></form>
+      <h3 id="demo-detail-title"></h3>
+      <div class="demo-images"></div>
+    </dialog>
   </section>
 </div>
 <div id="explore"><div id="sticky" class="wrap">
@@ -155,7 +180,7 @@
 }</pre></div>
 <details><summary>How the experiments work</summary><p>Each frozen model reads two images and a prompt. For each head we extract attention from the last prompt token to the 16 × 16 image tokens of A. We compare two signed differences, one for each position of A.</p><pre>Δ₁ = Attn₁(A, B) − Attn₁(A, A)
 Δ₂ = Attn₂(B, A) − Attn₂(A, A)</pre><p>For each order, sum over tokens and average over accepted pairs. Intersect the two top-100 lists. Keep heads with mean cosine agreement of at least 0.5 and mean identical-pair slot similarity at most 0.8. Rank the survivors by agreement. If no captions pass, use all pairs. If no heads clear the location test, rank the response shortlist instead.</p><p>For localization on A, mix the differences with weights 1 − α and α. Clip negative values, normalize per head, then take a geometric mean. Diffuse over a graph of 10 nearest visual neighbors with weight 0.95. Use the 65% coverage rule to select segments. The demos replay saved experiments in your browser.</p></details>
-<details><summary>Datasets and credits</summary><p>Street pairs and annotations come from <a href="https://huggingface.co/datasets/Flourish/VL-CMU-CD">VL-CMU-CD</a>. Evaluation includes the three <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a> splits. Brain MRI maps use the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
-<p>Bottle image and annotation © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTec AD</a>, Bergmann et al. The resized bottle example and its overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details>
+<details><summary>Datasets and credits</summary><p>Street pairs and annotations come from <a href="https://huggingface.co/datasets/Flourish/VL-CMU-CD">VL-CMU-CD</a>. SF-XL and Nordland are two of the three <a href="https://github.com/AutoCompSysLab/towards-generalizable-scene-change-detection">ChangeVPR</a> splits. Street masks combine predictions from both views. Anomaly masks use the test image. Brain MRI maps use the Brain subset of <a href="https://github.com/DorisBao/BMAD">BMAD</a>.</p>
+<p>Industrial images and annotations © MVTec Software GmbH, <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTec AD</a>, Bergmann et al. The resized MVTec examples and their overlays are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details>
 </section></main><footer class="wrap row"><span>Jae-Woo Kim · Hyeongbeom Kim · Ue-Hwan Kim</span><a href="#top">Back to top ↑</a></footer>
 </body></html>

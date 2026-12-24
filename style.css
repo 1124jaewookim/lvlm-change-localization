@@ -189,9 +189,9 @@ h1 em{font-size:1.14em}
 #method a:hover{border-color:#bfb4d7}
 #method img{width:100%;height:auto;display:block}
 #abstract{max-width:780px;margin:clamp(34px,4vw,54px) auto 0;padding:0}
-#abstract h2{font:600 clamp(28px,3vw,36px)/1.15 var(--serif);letter-spacing:-.03em;margin:0 0 18px}
+#abstract h2,#demo h2{font:600 clamp(28px,3vw,36px)/1.15 var(--serif);letter-spacing:-.03em;margin:0 0 18px}
 #abstract p{font:400 clamp(16px,1.45vw,19px)/1.6 var(--serif);color:#474b57;text-wrap:pretty;text-align:left}
-#abstract strong{color:#191b25;font-weight:600}
+#abstract strong,.demo-caption strong{color:var(--accent);font-weight:700}
 @media(max-width:560px){#abstract{padding:0 6px}}
 @media(max-width:800px){
  .paper-intro h1 br{display:none}
@@ -218,3 +218,47 @@ h1 em{font-size:1.14em}
  .summary p{font-size:16px;line-height:1.42}
  #method a{padding:8px;border-radius:9px}
 }
+
+#demo{max-width:1180px;margin:clamp(38px,4.5vw,66px) auto 0;padding:0;scroll-margin-top:24px}
+#demo h2{margin-bottom:9px}
+.demo-caption{font-size:clamp(14px,1.45vw,17px);color:#464957;letter-spacing:-.025em}
+.demo-caption span{margin:0 5px;color:#9593a0}
+#demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;margin:28px auto 0}
+.demo-panel{min-width:0;cursor:zoom-in;text-align:center;font-variant-numeric:tabular-nums}
+.demo-panel:hover{filter:none}
+.demo-head{display:flex;gap:8px;align-items:center;font-size:14px;letter-spacing:-.02em;color:#777985;margin:0 0 9px}
+.demo-head b{margin-right:auto;font-size:19px;letter-spacing:-.035em;font-weight:650;color:#191b25}
+.demo-head .demo-base{color:#484b56;font-weight:550}
+.demo-head strong,.demo-images>span:nth-child(4){font-weight:700;color:var(--accent)}
+.demo-images{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;color:#50515f;font-size:clamp(11px,1.1vw,14px);font-weight:500;letter-spacing:-.025em}
+.demo-tile{display:block;aspect-ratio:1;overflow:hidden;position:relative;border-radius:5px;background:#f4f2fa;margin-bottom:6px}
+.demo-tile img{position:absolute;top:0;width:500%;height:100%;max-width:none}
+.demo-panel:hover .demo-tile{outline:2px solid #61459855}
+.demo-note{font-size:13px;color:#676977;margin:20px auto 0;text-wrap:balance}
+.demo-controls,.demo-controls button,.demo-controls a,#demo-detail form button{display:flex;justify-content:center;align-items:center}
+.demo-controls{gap:5px;margin:15px auto 0;font-size:14px;font-variant-numeric:tabular-nums}
+.demo-controls button,.demo-controls a,#demo-detail form button{border-radius:32px;height:36px;width:36px;background:#f4f3f8;color:#393448}
+.demo-controls svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#demo-play{background:var(--accent);color:white;margin-right:6px}
+#demo-position{min-width:50px}
+.demo-controls a{gap:6px;width:auto;padding:0 15px;margin-left:6px;font-weight:600}
+.demo-controls a:hover{background:#e8e3f4;color:var(--accent)}
+#demo-detail{border:0;border-radius:14px;padding:24px;width:min(96%,1550px);max-width:96%;color:#191b25;overflow:auto}
+#demo-detail::backdrop{background:#111023bc}
+#demo-detail h3{font-size:20px;letter-spacing:-.03em;line-height:1.4;margin:0 42px 22px}
+#demo-detail form button{position:absolute;top:16px;right:16px;font-size:24px}
+#demo-detail .demo-images>span>span:last-child{display:block}
+#demo-detail .demo-images{font-size:clamp(13px,1.22vw,18px);gap:10px}
+@media(max-width:920px){
+ #demo-grid{grid-template-columns:1fr;max-width:620px;gap:18px}
+ .demo-images{font-size:clamp(10px,2.95vw,14px);gap:3px}
+ .demo-head{font-size:13px;margin-bottom:6px}
+ .demo-head b{font-size:17px}
+ #demo-detail{padding:14px;width:min(96%,580px)}
+ #demo-detail h3{font-size:16px;margin:4px 35px 16px 0}
+ #demo-detail form button{top:10px;right:10px}
+ #demo-detail .demo-images{grid-template-columns:repeat(6,1fr);font-size:12px;gap:9px 4px}
+ #demo-detail .demo-images>span{grid-column:span 2}
+ #demo-detail .demo-images>span:nth-child(-n+2){grid-column:span 3}
+}
+@media(max-width:390px){.demo-images{letter-spacing:-.045em;font-size:2.78vw}}
