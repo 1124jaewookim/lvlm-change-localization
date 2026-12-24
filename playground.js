@@ -6,6 +6,8 @@
   const defaultNote = note.textContent
   const size = 512, maskSize = size * size
   const cache = new Map()
+  const revealedModels = new Set()
+  let pulseStart = 0
   let sample, data, image, selected = new Set(), cursor = null, hovered = null, request = 0
   const bytes = str => Uint8Array.from(atob(str), c => c.charCodeAt(0))
   const runs = str => new Uint32Array(bytes(str).buffer)
@@ -225,7 +227,7 @@
     get('add').querySelector('path').setAttribute('d', remove ? 'M5 12h14' : 'M5 12h14M12 5v14')
   }
 
-  // Use the same cell centers for the hover label and the three selected markers.
+  // Use the same cell centers for the hover label and the three reference markers.
   function cellCenter(i) {
     return {
       x: (Math.floor(i / data.heads) + .5) * 100 / data.layers + '%',
@@ -241,17 +243,29 @@
     get('selection').textContent = title
     grid.setAttribute('aria-label', title + '. Move with the arrow keys and press Space to toggle a head.')
     get('ours').setAttribute('aria-pressed', joint)
-    get('highlights').replaceChildren(...(joint ? ids : []).map(i => {
-      const marker = document.createElement('span')
-      const {x, y} = cellCenter(i)
-      marker.style.left = x
-      marker.style.top = y
-      return marker
-    }))
+    if (joint) revealedModels.add(data.model)
+    const revealed = revealedModels.has(data.model)
+    const highlights = get('highlights')
+    // Keep the markers mounted so editing the selection never restarts their pulses.
+    if (!revealed) highlights.replaceChildren()
+    if (revealed) {
+      if (!highlights.childElementCount) pulseStart = performance.now()
+      data.top.forEach((i, rank) => {
+        const marker = highlights.children[rank] || highlights.appendChild(document.createElement('span'))
+        const {x, y} = cellCenter(i)
+        marker.style.left = x
+        marker.style.top = y
+        marker.classList.toggle('unselected', !selected.has(i))
+      })
+      // Rebuilt chips join the current pulse instead of starting a new one.
+      get('picks').style.setProperty('--phase', (pulseStart - performance.now()) + 'ms')
+    }
     get('clear').disabled = !ids.length
     get('random').disabled = ids.length === data.layers * data.heads
     get('picks').replaceChildren(...ids.map(i => {
       const chip = document.createElement('button')
+      const rank = revealed ? data.top.indexOf(i) : -1
+      if (rank >= 0) chip.dataset.rank = rank
       chip.textContent = format(i)
       chip.setAttribute('aria-label', 'Remove ' + format(i))
       chip.onclick = () => toggle(i)
@@ -327,7 +341,7 @@
       await photo.decode()
       if (ticket !== request) return
       const keep = !reset && data?.heads === record.heads
-      data = {...record, frames}
+      data = {...record, frames, model}
       sample = pair
       image = photo
       panels.forEach((panel, i) => {

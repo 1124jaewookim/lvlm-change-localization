@@ -323,9 +323,11 @@ h1 em{font-size:1.14em}
  inset:1px;background:white;
  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)
 }
-#pg-highlights span:nth-child(2),#pg-picks button:nth-child(2){--delay:.35s}
-#pg-highlights span:nth-child(3),#pg-picks button:nth-child(3){--delay:.7s}
-.pg-picker:has(#pg-ours[aria-pressed=true]) #pg-picks button{
+#pg-highlights .unselected{background:white;box-shadow:inset 0 0 0 1px #8951cf,0 0 5px #8c48ff66}
+#pg-highlights .unselected::after{background:#7428db}
+#pg-highlights span:nth-child(2),#pg-picks button[data-rank="1"]{--delay:.35s}
+#pg-highlights span:nth-child(3),#pg-picks button[data-rank="2"]{--delay:.7s}
+#pg-picks button[data-rank]{
  background:#e7dcff;color:#54239e;box-shadow:inset 0 0 0 1px #c9b1f6
 }
 @media(prefers-reduced-motion:no-preference){
@@ -338,8 +340,8 @@ h1 em{font-size:1.14em}
  #pg-ours svg path+path{animation-delay:-.8s}
  #pg-highlights span::before{animation:pg-pulse 2.4s ease-out var(--delay,0s) infinite}
  #pg-highlights span::after{--peak:2.2;animation:pg-twinkle 2.4s ease-in-out var(--delay,0s) infinite}
- .pg-picker:has(#pg-ours[aria-pressed=true]) #pg-picks button{
-  animation:pg-chip-glow 2.4s ease-in-out var(--delay,0s) infinite
+ #pg-picks button[data-rank]{
+  animation:pg-chip-glow 2.4s ease-in-out calc(var(--delay,0s) + var(--phase,0ms)) infinite
  }
 }
 @keyframes pg-shine{
