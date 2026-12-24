@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://1124jaewookim.github.io/lvlm-change-localization/assets/your_lvlm.png">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script defer src="demo.js?v=6"></script>
 <script defer src="playground.js?v=3"></script>
 
@@ -27,9 +27,9 @@
   <div class="venue"><img src="assets/iclr.svg" alt="ICLR" width="106" height="32"><span>2027</span></div>
   <h1>Your Large <span>Vision-Language</span> Model<br> Already Knows How to <strong>Localize Changes</strong></h1>
   <div class="byline">
-    <span>Jae-Woo Kim<sup>1</sup></span>
-    <span>Hyeongbeom Kim</span>
-    <span>Ue-Hwan Kim<sup>1</sup><sup title="Corresponding author" aria-label="Corresponding author">*</sup></span>
+    <span><a href="https://1124jaewookim.github.io/" target="_blank" rel="noopener noreferrer">Jae-Woo Kim</a><sup>1</sup></span>
+    <span><a href="https://hbk08101.github.io/" target="_blank" rel="noopener noreferrer">Hyeongbeom Kim</a></span>
+    <span><a href="https://uehwan.github.io/people/Ue-Hwan-Kim/" target="_blank" rel="noopener noreferrer">Ue-Hwan Kim</a><sup>1</sup><sup title="Corresponding author" aria-label="Corresponding author">*</sup></span>
   </div>
   <p class="affiliation"><sup>1</sup>Gwangju Institute of Science and Technology <span>(GIST)</span></p>
   <div class="paper-buttons" role="group" aria-label="Publication links">
@@ -54,6 +54,7 @@
     <a href="assets/your_lvlm.png" target="_blank" rel="noopener" aria-label="Open the full-resolution pipeline figure in a new tab">
       <img src="assets/your_lvlm.png" width="1380" height="680" fetchpriority="high" alt="Method overview. The frozen LVLM compares two images in both orders. Three heads produce a combined attention map. Visual feature diffusion and SAM refine the mask around the car that disappeared.">
     </a>
+    <figcaption>Our training-free change localization method. Here, <span>[context]</span> can be modified to adapt to different change scenarios.</figcaption>
   </figure>
   <section id="abstract" aria-labelledby="abstract-title">
     <h2 id="abstract-title">Abstract</h2>
@@ -211,7 +212,48 @@
       </a>
     </div>
   </section>
+  <section id="bibtex" aria-labelledby="bibtex-title">
+    <h2 id="bibtex-title">BibTeX</h2>
+    <div class="bib-entry">
+      <button type="button" id="copy-bibtex" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+        <span aria-live="polite">Copy</span>
+      </button>
+      <pre><code>@misc{kim2026localizechanges,
+  title = {Your Large Vision-Language Model Already Knows How to Localize Changes},
+  author = {Kim, Jae-Woo and Kim, Hyeongbeom and Kim, Ue-Hwan},
+  year = {2026},
+  eprint = {2612.28977},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.28977}
+}</code></pre>
+    </div>
+  </section>
 </div>
 </main>
+<script>
+(() => {
+  const button = document.getElementById('copy-bibtex')
+  const label = button.querySelector('span')
+  const entry = document.querySelector('#bibtex code')
+  let timer
+  button.hidden = false
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(entry.textContent)
+      label.textContent = 'Copied!'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(entry)
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      label.textContent = 'Selected'
+    }
+    clearTimeout(timer)
+    timer = setTimeout(() => { label.textContent = 'Copy' }, 2400)
+  })
+})()
+</script>
 </body>
 </html>
