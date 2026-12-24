@@ -161,7 +161,8 @@ h1 em{font-size:1.14em}
 @media screen and (min-width:1024px){.paper-intro{zoom:.8}}
 .venue,.byline,.paper-buttons,.paper-buttons>*{display:flex;align-items:center;justify-content:center}
 .venue{gap:10px;color:#35414d;font-size:24px;font-weight:600;letter-spacing:-.8px}
-.venue img{height:32px;width:auto}
+/* Show the complete symbol and wordmark, excluding the rule beneath ICLR. */
+.venue img{height:32px;width:auto;clip-path:polygon(0 0,100% 0,100% 73%,38% 73%,38% 100%,0 100%)}
 .venue span{line-height:1.05;border-left:1px solid #c9cdd3;padding-left:10px}
 .paper-intro h1{
  font:600 clamp(34px,4.1vw,54px)/1.115 var(--serif);
