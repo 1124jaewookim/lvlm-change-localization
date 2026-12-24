@@ -148,6 +148,7 @@ h1 em{font-size:1.14em}
 @font-face{font-family:Inter;src:url("assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 .paper-intro{
  --accent:#614598;
+ --section-gap:clamp(56px,7vw,96px);
  --serif:SourceSerif,Georgia,serif;
  color:#191b25;
  text-align:center;
@@ -192,7 +193,7 @@ h1 em{font-size:1.14em}
 #method img{width:100%;height:auto;display:block}
 #method figcaption{font:400 clamp(13px,1.1vw,15px)/1.5 var(--serif);text-transform:none;letter-spacing:normal;color:#5c5d6b;padding:12px 5px 0;text-wrap:balance}
 #method figcaption span{font-weight:600;color:var(--accent)}
-#abstract{max-width:780px;margin:clamp(34px,4vw,54px) auto 0;padding:0}
+#abstract{max-width:780px;margin:clamp(42px,5vw,66px) auto 0;padding:0}
 #abstract h2,#demo h2,#playground h2,#quantitative-results h2,#relevant-works h2,#bibtex h2{font:600 clamp(28px,3vw,36px)/1.15 var(--serif);letter-spacing:-.03em;margin:0 0 18px}
 #abstract p{font:400 clamp(16px,1.45vw,19px)/1.6 var(--serif);color:#474b57;text-wrap:pretty;text-align:left}
 #abstract strong{color:var(--accent);font-weight:700}
@@ -223,7 +224,7 @@ h1 em{font-size:1.14em}
  #method a{padding:8px;border-radius:9px}
 }
 
-#demo{--gt:#4cff00;max-width:1240px;margin:clamp(38px,4.5vw,66px) auto 0;padding:0;scroll-margin-top:24px}
+#demo{--gt:#4cff00;max-width:1240px;margin:clamp(46px,5.5vw,78px) auto 0;padding:0;scroll-margin-top:24px}
 #demo-columns,#demo-grid{display:grid;grid-template-columns:1fr 1fr}
 @media(min-width:901px){#demo-grid{grid-auto-flow:column;grid-template-rows:repeat(2,auto)}}
 .demo-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));color:#474b57;font-size:clamp(14px,1.39vw,18px);font-weight:550;line-height:1.2;letter-spacing:-.025em;text-align:center;padding:5px 0 3px;white-space:nowrap}
@@ -265,7 +266,7 @@ h1 em{font-size:1.14em}
 @media(max-width:360px){#demo-columns .demo-labels{font-size:3.15vw;letter-spacing:-.04em}}
 
 /* Playground */
-#playground{max-width:1130px;padding:0;margin:clamp(48px,6vw,84px) auto 0;scroll-margin-top:22px}
+#playground{max-width:1130px;padding:0;margin:var(--section-gap) auto 0;scroll-margin-top:22px}
 #playground h2,#relevant-works h2,#bibtex h2{margin-bottom:8px}
 .section-intro{margin:0 auto 20px}
 .pg-intro,.pg-takeaway,.section-intro{font:400 clamp(16px,1.55vw,19px)/1.45 var(--serif);color:#484955;text-wrap:balance}
@@ -372,7 +373,7 @@ h1 em{font-size:1.14em}
 }
 
 /* Quantitative results */
-#quantitative-results,#relevant-works{max-width:1060px;margin:clamp(48px,6vw,84px) auto 0;padding:0;scroll-margin-top:20px}
+#quantitative-results,#relevant-works{max-width:1060px;margin:var(--section-gap) auto 0;padding:0;scroll-margin-top:20px}
 #quantitative-results h2{margin-bottom:14px}
 .score-key{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:0 auto 18px;font-size:14px;line-height:1.35;font-weight:550}
 .score-key span::before{content:"";display:inline-block;width:.56em;height:.56em;border-radius:50%;margin-right:.42em;background:currentColor;vertical-align:.08em}
@@ -392,6 +393,7 @@ h1 em{font-size:1.14em}
 #quantitative-results tbody tr:nth-child(odd){--row-bg:#fafafd}
 #quantitative-results .our-results tr:last-child{--row-bg:#f5f2ff}
 #quantitative-results tbody tr:hover{--row-bg:#f0edfa}
+#quantitative-results .dotted-row > *{border-block:1px dotted #777783}
 #quantitative-results .unreported{color:#a6a6b5}
 #quantitative-results td .gain{font-size:.83em;letter-spacing:-.03em}
 @media(min-width:826px){
@@ -442,7 +444,7 @@ h1 em{font-size:1.14em}
 }
 
 /* Citation */
-#bibtex{max-width:860px;margin:clamp(48px,6vw,84px) auto 0;padding:0;scroll-margin-top:20px}
+#bibtex{max-width:860px;margin:var(--section-gap) auto 0;padding:0;scroll-margin-top:20px}
 .bib-entry{position:relative;border:1px solid #e3e0ed;border-radius:15px;background:#f8f7fb;text-align:left}
 .bib-entry pre{margin:0;padding:24px;white-space:pre-wrap;overflow-wrap:anywhere;color:#37334b;font:clamp(12px,1.22vw,15px)/1.65 ui-monospace,Consolas,monospace}
 .bib-entry code{font:inherit}
