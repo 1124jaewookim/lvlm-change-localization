@@ -223,7 +223,7 @@ h1 em{font-size:1.14em}
 #demo-grid{display:grid;grid-template-columns:1fr 1fr;background:#101012}
 .demo-panel{position:relative;display:block;width:100%;min-width:0;cursor:zoom-in}
 .demo-panel:hover{filter:none}
-.demo-head{position:absolute;z-index:1;bottom:0;left:0;padding:.38em .72em;line-height:1.12;background:#493278eb;color:#fff;font-size:clamp(9px,1.07vw,13px);letter-spacing:-.015em;font-weight:650;border-radius:0 5px 0 0}
+.demo-head{position:absolute;z-index:1;bottom:4.2%;left:1.05%;padding:.43em .67em;line-height:1.08;background:rgb(12 14 17 / 73%);color:white;font-size:clamp(9px,1.07vw,13px);letter-spacing:-.018em;font-weight:650;border-radius:30px}
 .demo-images{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));isolation:isolate;position:relative;width:100%;aspect-ratio:4;container-type:inline-size;background:#101012}
 .demo-images img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .demo-images span{place-self:start;white-space:nowrap;margin:1.05cqw 0 0 1.05cqw;padding:.43em .67em;background:rgb(12 14 17 / 73%);border-radius:30px;color:white;font-size:clamp(8px,2.12cqw,19px);line-height:1.08;letter-spacing:-.018em;font-weight:650}
