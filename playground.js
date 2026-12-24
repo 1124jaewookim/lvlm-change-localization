@@ -6,7 +6,7 @@
   const defaultNote = note.textContent
   const size = 512, maskSize = size * size
   const cache = new Map()
-  const revealedModels = new Set()
+  let revealed = false
   let pulseStart = 0
   let sample, data, image, selected = new Set(), cursor = null, hovered = null, request = 0
   const bytes = str => Uint8Array.from(atob(str), c => c.charCodeAt(0))
@@ -243,8 +243,8 @@
     get('selection').textContent = title
     grid.setAttribute('aria-label', title + '. Move with the arrow keys and press Space to toggle a head.')
     get('ours').setAttribute('aria-pressed', joint)
-    if (joint) revealedModels.add(data.model)
-    const revealed = revealedModels.has(data.model)
+    if (!ids.length) revealed = false
+    else if (joint) revealed = true
     const highlights = get('highlights')
     // Keep the markers mounted so editing the selection never restarts their pulses.
     if (!revealed) highlights.replaceChildren()
@@ -341,7 +341,7 @@
       await photo.decode()
       if (ticket !== request) return
       const keep = !reset && data?.heads === record.heads
-      data = {...record, frames, model}
+      data = {...record, frames}
       sample = pair
       image = photo
       panels.forEach((panel, i) => {
