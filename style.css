@@ -523,3 +523,16 @@ h1 em{font-size:1.14em}
  #copy-bibtex{position:static;margin:10px 10px 0 auto}
  .bib-entry pre{padding:8px 12px 14px}
 }
+
+/* Project visitor count */
+.visitor-count:not([hidden]){
+ display:flex;align-items:center;justify-content:center;gap:8px;margin:36px auto 0;
+ font-size:15px;line-height:1.5;font-weight:500;color:#666279
+}
+.visitor-count svg{width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round}
+#visitor-total{font-size:17px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.visitor-count small{margin-left:4px;padding-left:12px;border-left:1px solid #dad5e5;font-size:13px;color:#736f81}
+@media(max-width:440px){
+ .visitor-count:not([hidden]){flex-wrap:wrap;row-gap:2px;margin-top:26px}
+ .visitor-count small{width:100%;margin:0;padding:0;border:0;font-size:12px}
+}
